@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+    background: radial-gradient(circle at 50% 0%, #201a14 0%, #151419 35%, #0d0d10 80%, #09090b 100%);
+    background-attachment: fixed;
+    color: #e5e5e5;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+  ::selection {
+    background-color: #fd6f00;
+    color: #ffffff;
+  }
+}
+
+/* Background Grid Model */
+.bg-grid-model {
+  background-size: 48px 48px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 30%, #000 40%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 30%, #000 40%, transparent 95%);
+}
+
+.bg-grid-model-dense {
+  background-size: 24px 24px;
+  background-image: 
+    linear-gradient(to right, rgba(253, 111, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(253, 111, 0, 0.04) 1px, transparent 1px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0d10;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #32323a, #1f1f24);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #fd6f00, #ea6200);
+}
+
