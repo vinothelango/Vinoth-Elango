@@ -7,6 +7,7 @@ import { Portfolio } from './components/Portfolio';
 import { ContactMe } from './components/ContactMe';
 import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
+import { FloatingWidget } from './components/FloatingWidget';
 
 export default function App() {
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
@@ -63,6 +64,12 @@ export default function App() {
         {/* Footer Section */}
         <Footer />
       </div>
+
+      {/* Floating Action Quick Contact Widget */}
+      <FloatingWidget
+        onHireMeClick={scrollToContact}
+        onDownloadCvClick={() => setIsResumeModalOpen(true)}
+      />
 
       {/* Modals */}
       <ResumeModal

@@ -32,10 +32,13 @@ export const Footer: React.FC = () => {
         <a
           href="#home"
           id="footer-brand-logo"
-          className="flex items-center gap-1.5 mb-6 group focus:outline-none"
+          className="flex items-center gap-2.5 mb-6 group focus:outline-none"
         >
+          <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#fd6f00] via-[#ff8826] to-[#ffaa60] flex items-center justify-center shadow-[0_0_15px_rgba(253,111,0,0.4)] group-hover:scale-105 transition-transform">
+            <span className="text-black font-black text-sm tracking-tighter">VE</span>
+          </div>
           <span className="bg-gradient-to-r from-[#fd6f00] via-[#ff8826] to-[#ffaa60] bg-clip-text text-transparent font-black text-2xl tracking-wider uppercase group-hover:scale-105 transition-transform">
-            VINOTH
+            VINOTH ELANGO
           </span>
           <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-[#fd6f00] to-amber-400 shadow-[0_0_8px_#fd6f00]"></span>
         </a>
