@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { Send, CheckCircle, Mail, Phone, MapPin, Copy, Check, Loader2, AlertCircle } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { ContactFormData } from '../types';
@@ -98,7 +99,13 @@ export const ContactMe: React.FC = () => {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-xl mx-auto mb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center max-w-xl mx-auto mb-12"
+        >
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-orange-500/15 to-transparent border border-orange-500/30 text-orange-400 text-xs font-semibold uppercase tracking-wider mb-3">
             Get In Touch
           </div>
@@ -108,14 +115,25 @@ export const ContactMe: React.FC = () => {
           <p className="text-neutral-400 text-sm sm:text-base leading-relaxed">
             Send your project details directly to <span className="text-white font-medium">{PERSONAL_INFO.email}</span>.
           </p>
-        </div>
+        </motion.div>
 
         {/* Contact Form Container with Gradient card */}
-        <div className="bg-gradient-to-b from-[#1c1c20] via-[#17171a] to-[#121214] border border-neutral-800/90 rounded-2xl p-6 sm:p-8 md:p-10 shadow-2xl relative overflow-hidden">
+        <motion.div
+          initial={{ opacity: 0, y: 35, scale: 0.98 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="bg-gradient-to-b from-[#1c1c20] via-[#17171a] to-[#121214] border border-neutral-800/90 rounded-2xl p-6 sm:p-8 md:p-10 shadow-2xl relative overflow-hidden"
+        >
           <div className="absolute top-0 right-0 w-64 h-64 bg-orange-500/5 rounded-full blur-2xl pointer-events-none"></div>
 
           {submitted ? (
-            <div className="text-center py-10 space-y-4 animate-fadeIn">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.4 }}
+              className="text-center py-10 space-y-4"
+            >
               <div className="w-16 h-16 rounded-full bg-gradient-to-br from-orange-500/25 to-amber-500/10 text-[#fd6f00] border border-orange-500/30 flex items-center justify-center mx-auto shadow-lg shadow-orange-950/30">
                 <CheckCircle className="w-8 h-8" />
               </div>
@@ -155,7 +173,7 @@ export const ContactMe: React.FC = () => {
                   <span>Open in Mail Client</span>
                 </a>
               </div>
-            </div>
+            </motion.div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5 relative z-10">
               {errorMessage && (
@@ -303,7 +321,7 @@ export const ContactMe: React.FC = () => {
               </div>
             </form>
           )}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

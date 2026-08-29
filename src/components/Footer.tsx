@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { Github, Linkedin, Mail, Phone, ArrowUp } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
@@ -20,7 +21,13 @@ export const Footer: React.FC = () => {
       {/* Background ambient lighting */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-32 bg-gradient-to-b from-orange-500/10 to-transparent rounded-full blur-2xl pointer-events-none"></div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col items-center text-center relative z-10">
+      <motion.div
+        initial={{ opacity: 0, y: 25 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col items-center text-center relative z-10"
+      >
         {/* Brand Logo */}
         <a
           href="#home"
@@ -53,7 +60,7 @@ export const Footer: React.FC = () => {
             target="_blank"
             rel="noreferrer"
             id="footer-github-link"
-            className="w-10 h-10 rounded-full border border-neutral-700/80 bg-gradient-to-b from-neutral-800 to-neutral-900 hover:from-[#fd6f00] hover:to-[#ea6200] hover:border-[#fd6f00] text-neutral-300 hover:text-white flex items-center justify-center transition-all duration-300 shadow-md hover:shadow-[0_0_15px_rgba(253,111,0,0.5)]"
+            className="w-10 h-10 rounded-full border border-neutral-700/80 bg-gradient-to-b from-neutral-800 to-neutral-900 hover:from-[#fd6f00] hover:to-[#ea6200] hover:border-[#fd6f00] text-neutral-300 hover:text-white flex items-center justify-center transition-all duration-300 shadow-md hover:shadow-[0_0_15px_rgba(253,111,0,0.5)] hover:scale-105"
             aria-label="GitHub"
           >
             <Github className="w-4 h-4" />
@@ -63,7 +70,7 @@ export const Footer: React.FC = () => {
             target="_blank"
             rel="noreferrer"
             id="footer-linkedin-link"
-            className="w-10 h-10 rounded-full border border-neutral-700/80 bg-gradient-to-b from-neutral-800 to-neutral-900 hover:from-[#fd6f00] hover:to-[#ea6200] hover:border-[#fd6f00] text-neutral-300 hover:text-white flex items-center justify-center transition-all duration-300 shadow-md hover:shadow-[0_0_15px_rgba(253,111,0,0.5)]"
+            className="w-10 h-10 rounded-full border border-neutral-700/80 bg-gradient-to-b from-neutral-800 to-neutral-900 hover:from-[#fd6f00] hover:to-[#ea6200] hover:border-[#fd6f00] text-neutral-300 hover:text-white flex items-center justify-center transition-all duration-300 shadow-md hover:shadow-[0_0_15px_rgba(253,111,0,0.5)] hover:scale-105"
             aria-label="LinkedIn"
           >
             <Linkedin className="w-4 h-4" />
@@ -71,7 +78,7 @@ export const Footer: React.FC = () => {
           <a
             href={`mailto:${PERSONAL_INFO.email}`}
             id="footer-email-icon-link"
-            className="w-10 h-10 rounded-full border border-neutral-700/80 bg-gradient-to-b from-neutral-800 to-neutral-900 hover:from-[#fd6f00] hover:to-[#ea6200] hover:border-[#fd6f00] text-neutral-300 hover:text-white flex items-center justify-center transition-all duration-300 shadow-md hover:shadow-[0_0_15px_rgba(253,111,0,0.5)]"
+            className="w-10 h-10 rounded-full border border-neutral-700/80 bg-gradient-to-b from-neutral-800 to-neutral-900 hover:from-[#fd6f00] hover:to-[#ea6200] hover:border-[#fd6f00] text-neutral-300 hover:text-white flex items-center justify-center transition-all duration-300 shadow-md hover:shadow-[0_0_15px_rgba(253,111,0,0.5)] hover:scale-105"
             aria-label="Email"
           >
             <Mail className="w-4 h-4" />
@@ -116,7 +123,7 @@ export const Footer: React.FC = () => {
             </div>
           </button>
         </div>
-      </div>
+      </motion.div>
     </footer>
   );
 };

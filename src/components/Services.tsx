@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { SERVICES } from '../data/portfolioData';
 import { Globe, Layout, Layers, ShieldCheck, Database, Zap, CheckCircle2 } from 'lucide-react';
 
@@ -23,7 +24,13 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center max-w-3xl mx-auto mb-12"
+        >
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-orange-500/15 to-transparent border border-orange-500/30 text-orange-400 text-xs font-semibold uppercase tracking-wider mb-3">
             What I Deliver
           </div>
@@ -35,7 +42,13 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
           </p>
 
           {/* Any Type of Custom Website Available Keyword Banner */}
-          <div className="p-4 rounded-xl bg-gradient-to-r from-[#1c1c20]/90 via-[#18181b]/90 to-[#141416]/90 border border-orange-500/30 shadow-lg backdrop-blur-sm">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 15 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="p-4 rounded-xl bg-gradient-to-r from-[#1c1c20]/90 via-[#18181b]/90 to-[#141416]/90 border border-orange-500/30 shadow-lg backdrop-blur-sm"
+          >
             <div className="flex items-center justify-center gap-2 mb-2.5">
               <span className="w-2 h-2 rounded-full bg-[#fd6f00] shadow-[0_0_6px_#fd6f00]"></span>
               <span className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider">
@@ -61,15 +74,23 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
                 </span>
               ))}
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* 3x2 Grid Cards with Gradient styling */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SERVICES.map((service) => (
-            <div
+          {SERVICES.map((service, index) => (
+            <motion.div
               key={service.id}
               id={`service-card-${service.id}`}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{
+                duration: 0.5,
+                delay: index * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className="bg-gradient-to-b from-[#1d1d22] via-[#17171a] to-[#121214] hover:from-[#232329] hover:to-[#17171a] border border-neutral-800/90 hover:border-orange-500/40 rounded-2xl p-7 transition-all duration-300 group flex flex-col justify-between shadow-xl hover:shadow-[0_10px_30px_-10px_rgba(253,111,0,0.25)] hover:-translate-y-1.5 relative overflow-hidden"
             >
               <div className="absolute -top-10 -right-10 w-24 h-24 bg-orange-500/5 group-hover:bg-orange-500/15 rounded-full blur-xl transition-all pointer-events-none"></div>
@@ -104,7 +125,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
                   </ul>
                 </div>
               )}
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

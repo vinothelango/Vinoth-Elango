@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { Download, CheckCircle } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { SkillGauges } from './SkillGauges';
@@ -15,18 +16,30 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onDownloadCvClick }) => {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center max-w-2xl mx-auto mb-14"
+        >
           <h2 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-white via-neutral-100 to-neutral-300 bg-clip-text text-transparent tracking-tight mb-3">
             About Me
           </h2>
           <p className="text-neutral-400 text-sm sm:text-base leading-relaxed">
             Webflow Developer & Front-End Developer for SaaS, B2B, and Fintech Companies
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left: Arched Portrait Photo with Gradient Border */}
-          <div className="lg:col-span-5 flex justify-center">
+          <motion.div
+            initial={{ opacity: 0, x: -35 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 flex justify-center"
+          >
             <div className="relative w-64 sm:w-72 md:w-80 h-[380px] sm:h-[420px] rounded-t-full rounded-b-3xl bg-gradient-to-b from-[#222226] via-[#1a1a1d] to-[#121214] border border-orange-500/30 p-2.5 shadow-[0_10px_35px_rgba(0,0,0,0.7)] overflow-hidden group">
               {/* Subtle inner background glow */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-orange-500/15 pointer-events-none z-10"></div>
@@ -42,7 +55,13 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onDownloadCvClick }) => {
               </div>
 
               {/* Experience badge */}
-              <div className="absolute bottom-4 left-4 right-4 bg-gradient-to-r from-[#1c1c20] to-[#151518] border border-neutral-700/80 rounded-xl p-3 shadow-xl z-20 backdrop-blur-md flex items-center justify-between">
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+                className="absolute bottom-4 left-4 right-4 bg-gradient-to-r from-[#1c1c20] to-[#151518] border border-neutral-700/80 rounded-xl p-3 shadow-xl z-20 backdrop-blur-md flex items-center justify-between"
+              >
                 <div>
                   <div className="text-xs text-neutral-400">Current Role</div>
                   <div className="text-sm font-bold text-white">Hypergrow</div>
@@ -50,12 +69,18 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onDownloadCvClick }) => {
                 <span className="text-xs font-semibold px-2.5 py-1 rounded bg-gradient-to-r from-orange-500/25 to-amber-500/20 text-[#fd6f00] border border-orange-500/40">
                   Webflow Dev
                 </span>
-              </div>
+              </motion.div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right: Detailed Craft & Background Narrative */}
-          <div className="lg:col-span-7 flex flex-col justify-center">
+          <motion.div
+            initial={{ opacity: 0, x: 35 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 flex flex-col justify-center"
+          >
             <h3 className="text-xl sm:text-2xl font-bold text-white mb-4 leading-snug">
               Bridging the gap between Figma design and pixel-perfect production code.
             </h3>
@@ -70,41 +95,36 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onDownloadCvClick }) => {
 
             {/* Core Pillars with Gradient Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
-              <div className="flex items-start gap-2.5 p-3 rounded-lg bg-gradient-to-b from-[#1e1e22] to-[#151517] border border-neutral-800/90 hover:border-orange-500/40 transition-colors">
-                <CheckCircle className="w-4 h-4 text-[#fd6f00] shrink-0 mt-0.5" />
-                <div className="text-xs text-neutral-300">
-                  <strong className="text-white block font-semibold">Pixel-Perfect Implementation</strong>
-                  Accurate Figma-to-Webflow execution
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2.5 p-3 rounded-lg bg-gradient-to-b from-[#1e1e22] to-[#151517] border border-neutral-800/90 hover:border-orange-500/40 transition-colors">
-                <CheckCircle className="w-4 h-4 text-[#fd6f00] shrink-0 mt-0.5" />
-                <div className="text-xs text-neutral-300">
-                  <strong className="text-white block font-semibold">Responsive Breakpoints</strong>
-                  Flawless desktop, tablet & mobile UX
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2.5 p-3 rounded-lg bg-gradient-to-b from-[#1e1e22] to-[#151517] border border-neutral-800/90 hover:border-orange-500/40 transition-colors">
-                <CheckCircle className="w-4 h-4 text-[#fd6f00] shrink-0 mt-0.5" />
-                <div className="text-xs text-neutral-300">
-                  <strong className="text-white block font-semibold">Dynamic CMS Architecture</strong>
-                  Custom collections & scalable filtering
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2.5 p-3 rounded-lg bg-gradient-to-b from-[#1e1e22] to-[#151517] border border-neutral-800/90 hover:border-orange-500/40 transition-colors">
-                <CheckCircle className="w-4 h-4 text-[#fd6f00] shrink-0 mt-0.5" />
-                <div className="text-xs text-neutral-300">
-                  <strong className="text-white block font-semibold">Speed & SEO Optimisation</strong>
-                  90+ PageSpeed & search visibility
-                </div>
-              </div>
+              {[
+                { title: 'Pixel-Perfect Implementation', desc: 'Accurate Figma-to-Webflow execution' },
+                { title: 'Responsive Breakpoints', desc: 'Flawless desktop, tablet & mobile UX' },
+                { title: 'Dynamic CMS Architecture', desc: 'Custom collections & scalable filtering' },
+                { title: 'Speed & SEO Optimisation', desc: '90+ PageSpeed & search visibility' },
+              ].map((pillar, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.15 + idx * 0.08 }}
+                  className="flex items-start gap-2.5 p-3 rounded-lg bg-gradient-to-b from-[#1e1e22] to-[#151517] border border-neutral-800/90 hover:border-orange-500/40 transition-colors"
+                >
+                  <CheckCircle className="w-4 h-4 text-[#fd6f00] shrink-0 mt-0.5" />
+                  <div className="text-xs text-neutral-300">
+                    <strong className="text-white block font-semibold">{pillar.title}</strong>
+                    {pillar.desc}
+                  </div>
+                </motion.div>
+              ))}
             </div>
 
             {/* Action button */}
-            <div>
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.45 }}
+            >
               <button
                 id="about-download-cv-btn"
                 onClick={onDownloadCvClick}
@@ -113,8 +133,8 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onDownloadCvClick }) => {
                 <Download className="w-4 h-4" />
                 <span>Download CV</span>
               </button>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
 
         {/* 5 Radial Circular Skill Gauges matching the screenshot */}
